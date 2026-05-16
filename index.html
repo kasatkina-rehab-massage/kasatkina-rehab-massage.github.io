@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRM — Терапия тела</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #111;
+      background: #f7f7f7;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* TOP BAR */
+
+    .topbar {
+      background: #33065bb5;
+      color: #fff;
+      font-size: 12px;
+      padding: 10px 0;
+    }
+
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topbar-right {
+      display: flex;
+      gap: 24px;
+      opacity: .9;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      min-height: 780px;
+      background:
+        linear-gradient(to right, rgba(0, 0, 0, .45), rgba(0, 0, 0, .15)),
+        url(7.png);
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+
+    .navbar {
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 38px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .nav-links a {
+      opacity: .9;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: #d8e7ff;
+    }
+
+    .hero-content {
+      padding-top: 110px;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .hero h1 {
+      font-size: 84px;
+      line-height: 0.95;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, .82);
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+      font-size: 22px;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .service-item:hover {
+      transform: translateX(10px);
+      color: #dce9ff;
+    }
+
+    .service-item i {
+      font-size: 14px;
+      opacity: .7;
+    }
+
+    /* SECTION */
+
+    section {
+      padding: 110px 0;
+    }
+
+    .section-title {
+      font-size: 68px;
+      line-height: 1;
+      margin-bottom: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .section-subtitle {
+      color: #666;
+      line-height: 1.8;
+      max-width: 640px;
+      margin-bottom: 42px;
+    }
+
+    /* SELECT */
+
+    .location-select {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 80px;
+    }
+
+    .location-select select {
+      padding: 16px 22px;
+      border-radius: 40px;
+      border: 1px solid #ddd;
+      background: #fff;
+      font-size: 15px;
+      min-width: 260px;
+      outline: none;
+    }
+
+    .location-select i {
+      color: #fffefe;
+    }
+
+    /* CARDS */
+
+    .treatment-card {
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 42px;
+      box-shadow: 0 10px 40px rgba(215, 148, 232, 0.759);
+      transition: .4s;
+    }
+
+    .treatment-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .12);
+    }
+
+    .card-content {
+      padding: 54px;
+    }
+
+    .card-label {
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .card-time {
+      color: #777;
+      margin-bottom: 26px;
+      font-size: 14px;
+    }
+
+    .card-text {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .features li {
+      margin-bottom: 14px;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .features i {
+      color: #0b4da3;
+      font-size: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 54px;
+      padding: 0 32px;
+      border-radius: 50px;
+      background:#33065bb5;
+      color: #fff;
+      font-weight: 600;
+      transition: .3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #082d67;
+      transform: translateY(-2px);
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* SMALL CARDS */
+
+    .small-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 28px;
+    }
+
+    .small-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+      transition: .4s;
+    }
+
+    .small-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .small-card-content {
+      padding: 30px;
+    }
+
+    .small-card h3 {
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -0.04em;
+    }
+
+    .small-card p {
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    /* CTA */
+
+    .cta {
+      background:
+        linear-gradient(rgba(65, 74, 95, .75), rgba(65, 74, 95, .75)),
+        url(10.png);
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      text-align: center;
+      padding: 120px 0;
+    }
+
+    .cta h2 {
+      font-size: 82px;
+      margin-bottom: 18px;
+      letter-spacing: -0.05em;
+    }
+
+    .city-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 44px;
+    }
+
+    .city {
+      border: 1px solid rgba(255, 255, 255, .45);
+      border-radius: 40px;
+      padding: 14px 28px;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .city:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    /* METHOD */
+
+    .method {
+      background: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .method-left {
+      background: #33065bb5;
+      color: #fff;
+      padding: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .method-left h2 {
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 28px;
+      letter-spacing: -0.04em;
+    }
+
+    .circle-image {
+      width: 538px;
+    height: 365px;
+    border-radius: 15%;
+    overflow: hidden;
+    margin: 40px auto;
+    border: 10px solid rgba(255, 255, 255, .1);
+    }
+
+    .circle-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .method-left p {
+      max-width: 460px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .method-right {
+      padding: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid #ddd;
+      padding: 24px 0;
+      cursor: pointer;
+    }
+
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+      color: #555;
+      line-height: 1.8;
+      margin-top: 0;
+    }
+
+    .accordion-item.active .accordion-content {
+      max-height: 200px;
+      margin-top: 18px;
+    }
+
+    /* FAQ */
+
+    .faq {
+      background: #f3f3f3;
+    }
+
+    .faq h2 {
+      font-size: 68px;
+      margin-bottom: 50px;
+      letter-spacing: -0.04em;
+    }
+
+    .faq-item {
+      padding: 28px 0;
+      border-bottom: 1px solid #d7d7d7;
+      cursor: pointer;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 22px;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      margin-top: 18px;
+    }
+
+    /* FINAL CTA */
+
+    .final-cta {
+      position: relative;
+      background:
+        linear-gradient(to right, rgba(0, 0, 0, .5), rgba(0, 0, 0, .15)),
+        url(3.png);
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 160px 0;
+    }
+
+    .final-cta h2 {
+      font-size: 76px;
+      max-width: 620px;
+      line-height: 0.95;
+      margin-bottom: 34px;
+      letter-spacing: -0.05em;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #fff;
+      padding: 90px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 120px;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: .14em;
+      color: #777;
+    }
+
+    .footer-col a {
+      display: block;
+      margin-bottom: 14px;
+      color: #333;
+      transition: .3s;
+    }
+
+    .footer-col a:hover {
+      color: #0b3f91;
+    }
+
+    .newsletter {
+      display: flex;
+      margin-top: 18px;
+    }
+
+    .newsletter input {
+      flex: 1;
+      border: 1px solid #ccc;
+      border-right: none;
+      padding: 16px;
+      border-radius: 40px 0 0 40px;
+      outline: none;
+    }
+
+    .newsletter button {
+      width: 64px;
+      border: none;
+      background: #111;
+      color: #fff;
+      border-radius: 0 40px 40px 0;
+      cursor: pointer;
+    }
+
+    .watermark {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 20px;
+      font-size: 220px;
+      font-weight: 800;
+      color: rgba(0, 0, 0, .04);
+      letter-spacing: -0.08em;
+      pointer-events: none;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #666;
+      position: relative;
+      z-index: 2;
+    }
+
+    .socials {
+      display: flex;
+      gap: 24px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1024px) {
+
+      .hero h1 {
+        font-size: 64px;
+      }
+
+      .section-title,
+      .faq h2,
+      .cta h2 {
+        font-size: 52px;
+      }
+
+      .method {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .watermark {
+        font-size: 140px;
+      }
+    }
+
+    @media(max-width:768px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-bottom: 90px;
+      }
+
+      .hero h1 {
+        font-size: 52px;
+      }
+
+      .section-title,
+      .faq h2,
+      .cta h2 {
+        font-size: 42px;
+      }
+
+      .treatment-card {
+        grid-template-columns: 1fr;
+      }
+
+      .small-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .final-cta h2 {
+        font-size: 52px;
+      }
+
+      .method-left,
+      .method-right {
+        padding: 48px 32px;
+      }
+
+      .card-content {
+        padding: 40px 30px;
+      }
+    }
+
+    @media(max-width:480px) {
+
+      .container {
+        padding: 0 20px;
+      }
+
+      .hero-content {
+        padding-top: 80px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .section-title,
+      .faq h2,
+      .cta h2 {
+        font-size: 34px;
+      }
+
+      .card-title,
+      .small-card h3 {
+        font-size: 30px;
+      }
+
+      .service-item {
+        font-size: 18px;
+      }
+
+      .location-select {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .location-select select {
+        width: 100%;
+      }
+
+      .city-list {
+        gap: 10px;
+      }
+
+      .city {
+        width: 100%;
+      }
+
+      .watermark {
+        font-size: 90px;
+      }
+
+      .final-cta h2 {
+        font-size: 40px;
+      }
+
+      .circle-image {
+        width: 349px;
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <div>Терапия движения для современной жизни</div>
+      <div class="topbar-right">
+        <span>Мои записи</span>
+        <span>RU</span>
+        <span>Локации</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+
+    <nav class="navbar">
+      <div class="container">
+        <div class="logo">KRM ( Kasatkina Rehab Massage ) </div>
+
+        <div class="nav-links">
+          <a href="#services">Услуги</a>
+          <a href="#method">Метод</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Контакты</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="hero-content">
+        <h1>Ваше тело<br>ждёт<br>восстановления.</h1>
+
+        <p>
+          Используем метод KillerWhaleStrike — современный подход к терапии тела,
+          который помогает уменьшить боль, предотвратить травмы и улучшить подвижность.
+        </p>
+
+        <div class="service-list">
+          <div class="service-item">
+            <span>Мануальная терапия</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+          <div class="service-item">
+            <span>Интегративные упражнения</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+          <div class="service-item">
+            <span>Специализированные сессии</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="services">
+    <div class="container">
+
+      <h2 class="section-title">Процедуры</h2>
+
+      <p class="section-subtitle">
+        Мои услуги доступны в разных городах. Выберите ближайшую локацию,
+        чтобы посмотреть доступные процедуры и расписание.
+      </p>
+
+      <div class="location-select">
+        <select>
+          <option>Витебск</option>
+          <option>Минск</option>
+          <option>Луна</option>
+          <option>МКС</option>
+          <option>Зачем мне солнце Монако</option>
+        </select>
+
+        <i class="fa-solid fa-location-dot"></i>
+      </div>
+
+      <!-- CARD -->
+
+      <div class="treatment-card">
+        <div class="card-content">
+
+          <div class="card-label">• Первая консультация</div>
+
+          <h3 class="card-title">Первая сессия KRM</h3>
+
+          <div class="card-time">90 минут</div>
+
+          <p class="card-text">
+            Первая встреча включает детальный анализ вашего тела, осанки,
+            ограничений движения и болевых паттернов.
+          </p>
+
+          <ul class="features">
+            <li><i class="fa-solid fa-check"></i> Комплексная диагностика</li>
+            <li><i class="fa-solid fa-check"></i> Оценка подвижности</li>
+            <li><i class="fa-solid fa-check"></i> Индивидуальный план</li>
+            <li><i class="fa-solid fa-check"></i> Метод KillerWhaleStrike</li>
+          </ul>
+
+          <button class="btn scroll-btn" data-target="#contact">
+            Записаться
+          </button>
+
+        </div>
+
+        <div class="card-image">
+          <img src="4.png" alt="">
+        </div>
+      </div>
+
+      <!-- CARD -->
+
+      <div class="treatment-card">
+        <div class="card-content">
+
+          <div class="card-label">• Основная сессия</div>
+
+          <h3 class="card-title">KRM Session</h3>
+
+          <div class="card-time">60 минут</div>
+
+          <p class="card-text">
+            Полноценная терапевтическая сессия с комбинацией ручной терапии,
+            движения и восстановления мышечных цепей.
+          </p>
+
+          <ul class="features">
+            <li><i class="fa-solid fa-check"></i> Точечная работа</li>
+            <li><i class="fa-solid fa-check"></i> Снижение боли</li>
+            <li><i class="fa-solid fa-check"></i> Повышение мобильности</li>
+            <li><i class="fa-solid fa-check"></i> KillerWhaleStrike</li>
+          </ul>
+
+          <button class="btn scroll-btn" data-target="#contact">
+            Записаться
+          </button>
+
+        </div>
+
+        <div class="card-image">
+          <img src="8.png" alt="">
+        </div>
+      </div>
+
+      <!-- SMALL GRID -->
+
+      <div class="small-grid">
+
+        <div class="small-card">
+          <img src="9.png" alt="">
+
+          <div class="small-card-content">
+            <h3>Терапия таза</h3>
+
+            <p>
+              Работа с мышцами таза, осанкой и восстановлением естественной подвижности.
+            </p>
+
+            <button class="btn">Подробнее</button>
+          </div>
+        </div>
+
+        <div class="small-card">
+          <img src="6.png" alt="">
+
+          <div class="small-card-content">
+            <h3>Миофасциальный массаж</h3>
+
+            <p>
+              Восстановление тканей, снижение напряжения и поддержка движения.
+            </p>
+
+            <button class="btn">Подробнее</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta">
+    <div class="container">
+
+      <h2>Готовы попробовать KRM?</h2>
+
+      <p>Забейте стрелку</p>
+
+      <div class="city-list">
+        <div class="city">Витебск</div>
+        <div class="city">Минск</div>
+        <div class="city">Луна</div>
+        <div class="city">МКС</div>
+        <div class="city">Зачем мне солнце Монако</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- METHOD -->
+
+  <section class="method" id="method">
+
+    <div class="method-left">
+
+      <h2>Метод KillerWhaleStrike</h2>
+
+      <div class="circle-image">
+        <img src="10.png" alt="">
+      </div>
+
+      <p>
+        Метод KillerWhaleStrike — это современный подход к терапии тела,
+        который помогает предотвращать травмы, снижать боль и улучшать мобильность.
+      </p>
+
+    </div>
+
+    <div class="method-right">
+
+      <div class="accordion-item active">
+        <div class="accordion-header">
+          <span>Уменьшение боли</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="accordion-content">
+          Работаем с причиной боли, а не только с симптомами.
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span>Оценка тела</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="accordion-content">
+          Анализируем движение, осанку и мышечные цепи.
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span>Движение и мобильность</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="accordion-content">
+          Возвращаем естественную подвижность тела.
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span>Профилактика травм</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="accordion-content">
+          Формируем устойчивое и сильное тело.
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FAQ -->
+
+  <section class="faq" id="faq">
+    <div class="container">
+
+      <h2>Частые вопросы</h2>
+
+      <div class="faq-item active">
+        <div class="faq-question">
+          <span>Чем KRM отличается от обычной терапии?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="faq-answer">
+          KRM объединяет мануальную терапию, анализ движения и восстановление мобильности.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Что происходит во время сессии?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="faq-answer">
+          Диагностика, работа с тканями, упражнения и рекомендации.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Как поступить, если пациент не выполняет рекомендации?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="faq-answer">
+          Мной разработан и активно применяется инновационный метод KillerWhaleStrike, объединяющий современные подходы,
+          вдохновлённые кинематографом 90‑х годов.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Можно ли прийти без травмы?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="faq-answer">
+          Да. KRM отлично подходит для профилактики и улучшения подвижности, а метод KillerWhaleStrike гарантирует вам
+          их получение уже во время первого сеанса
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+
+  <section class="final-cta" id="contact">
+    <div class="container">
+
+      <h2>Время встретиться<br>с экспертом по телу.</h2>
+
+      <button class="btn open-form">
+        Забить стрелку
+      </button>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-col">
+          <h4>О нас</h4>
+          <a href="#">Локации</a>
+         
+        </div>
+
+        <div class="footer-col">
+          <h4>Разделы</h4>
+          <a href="#">Процедуры</a>
+          <a href="#">Метод</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Помощь</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Контакты</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Подписка</h4>
+
+          <p>Подпишитесь на новости KRM</p>
+
+          <form class="newsletter" id="newsletterForm">
+            <input type="email" placeholder="Email" required>
+            <button type="submit">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>© KRM 2026. Все права защищены.</div>
+
+        <div class="socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="watermark">KRM</div>
+
+  </footer>
+
+  <script>
+
+    // Smooth scroll
+
+    document.querySelectorAll('.scroll-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.querySelector(btn.dataset.target);
+
+        target.scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Accordion
+
+    document.querySelectorAll('.accordion-item').forEach(item => {
+
+      item.addEventListener('click', () => {
+
+        item.classList.toggle('active');
+
+      });
+
+    });
+
+    // FAQ
+
+    document.querySelectorAll('.faq-item').forEach(item => {
+
+      item.addEventListener('click', () => {
+
+        item.classList.toggle('active');
+
+      });
+
+    });
+
+    // Form
+
+    document.getElementById('newsletterForm').addEventListener('submit', function (e) {
+
+      e.preventDefault();
+
+      alert('Спасибо за подписку!');
+
+      this.reset();
+
+    });
+
+    // CTA Button
+
+    document.querySelector('.open-form').addEventListener('click', () => {
+
+      alert('Форма записи успешно открыта.');
+
+    });
+
+  </script>
+
+</body>
+
+</html>
